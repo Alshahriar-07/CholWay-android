@@ -30,7 +30,8 @@ import type {
 import { PLACES, REGION_MAP, REGIONS, regionForPoint } from '../lib/regions';
 import { getGraph, nearestEdge, routeOptions } from '../lib/graph';
 import type { RoadGraph } from '../lib/types';
-import { getIncidents, createIncident, moderateIncident, voteIncident, type NewIncident } from '../lib/incidents';
+import { getIncidents, createIncident, moderateIncident, voteIncident, pullIncidentsFromSupabase, type NewIncident } from '../lib/incidents';
+import { isSupabaseEnabled } from '../lib/supabase';
 import { fetchWeather } from '../lib/weather';
 import { listOfflineRegions, deleteOfflineRegion, saveOfflineRegion } from '../lib/db';
 import {
@@ -250,6 +251,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [now, setNow] = useState(new Date());
   const [selectedKey, setSelectedKey] = useState<string>('');
   const [incidents, setIncidents] = useState<Incident[]>(() => getIncidents());
+
+  useEffect(() => {
+    if (!isSupabaseEnabled()) return;
+    void pullIncidentsFromSupabase().then((list) => {
+      if (list) setIncidents(list);
+    });
+  }, []);
   const [weather, setWeather] = useState<WeatherSnapshot | null>(null);
   const [weatherLoading, setWeatherLoading] = useState(false);
   const [online, setOnline] = useState(() => navigator.onLine);

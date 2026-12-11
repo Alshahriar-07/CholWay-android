@@ -18,6 +18,7 @@ import {
 import { useApp } from '../state/AppProvider';
 import { Avatar, Badge, Button, DataNote, SectionTitle, Toggle, Segmented } from '../components/ui';
 import { PROFILE_LABEL } from '../lib/labels';
+import { isSupabaseEnabled } from '../lib/supabase';
 import type { VehicleProfile } from '../lib/types';
 
 export default function ProfileView() {
@@ -341,6 +342,9 @@ export default function ProfileView() {
             <p className="mt-1">
               This build stores accounts and preferences in this browser using PBKDF2-hashed passwords.
               No data is sent to a TRAFFICMIND AI server. Live trip sharing is limited to this device without a backend.
+            </p>
+            <p className="mt-1 text-[9.5px]">
+              Backend: {isSupabaseEnabled() ? 'Supabase connected — incidents sync to the cloud.' : 'Local only. Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to .env to enable Supabase.'}
             </p>
             <DataNote>Sign out to return to guest mode; saved places remain available per user.</DataNote>
           </div>

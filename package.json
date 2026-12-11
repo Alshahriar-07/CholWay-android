@@ -12,6 +12,7 @@
   "dependencies": {
     "@capacitor/android": "^7.6.11",
     "@capacitor/core": "^7.6.11",
+    "@supabase/supabase-js": "^2.120.0",
     "lucide-react": "^0.469.0",
     "maplibre-gl": "^4.7.1",
     "qrcode": "^1.5.4",

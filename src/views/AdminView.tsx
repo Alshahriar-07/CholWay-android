@@ -18,6 +18,7 @@ import { REGIONS } from '../lib/regions';
 import { Avatar, Badge, Button, DataNote, EmptyState, SectionTitle, StatCard, Toggle } from '../components/ui';
 import { INCIDENT_META, STATUS_META } from '../lib/incidents';
 import { formatAgo } from '../lib/geo';
+import { isSupabaseEnabled } from '../lib/supabase';
 import { averageCongestion, MODEL_SOURCE, MODEL_VERSION, predictAll, regionCongestionNow, unusualPatterns } from '../lib/traffic';
 
 type Tab = 'users' | 'incidents' | 'monitoring';
@@ -282,7 +283,7 @@ export default function AdminView() {
               </div>
               <div className="flex items-center justify-between rounded-lg bg-elevated/40 px-2.5 py-2">
                 <span>Incident backend</span>
-                <Badge tone="neutral">Local only</Badge>
+                <Badge tone={isSupabaseEnabled() ? 'ok' : 'neutral'}>{isSupabaseEnabled() ? 'Supabase' : 'Local only'}</Badge>
               </div>
             </div>
             <p className="mt-2 text-[9.5px] leading-relaxed text-muted">

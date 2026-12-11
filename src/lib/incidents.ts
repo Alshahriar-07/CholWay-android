@@ -1,5 +1,6 @@
 import type { Incident, IncidentCategory, IncidentStatus, RegionId } from './types';
 import { load, save, uid } from './storage';
+import { supabase } from './supabase';
 
 const KEY = 'incidents';
 
@@ -139,6 +140,70 @@ export function persistIncidents(list: Incident[]): void {
   save(KEY, list);
 }
 
+function incidentToRow(inc: Incident) {
+  return {
+    id: inc.id,
+    category: inc.category,
+    status: inc.status,
+    description: inc.description,
+    region_id: inc.regionId,
+    lat: inc.lat,
+    lng: inc.lng,
+    reporter_name: inc.reporterName,
+    confirms: inc.confirms,
+    denies: inc.denies,
+    image: inc.image ?? null,
+    road_name: inc.roadName ?? null,
+    source: inc.source,
+    admin_note: inc.adminNote ?? null,
+    created_at: new Date(inc.createdAt).toISOString(),
+    updated_at: new Date(inc.updatedAt).toISOString(),
+  };
+}
+
+function rowToIncident(row: any): Incident {
+  return {
+    id: row.id,
+    category: row.category,
+    status: row.status,
+    description: row.description,
+    regionId: row.region_id,
+    lat: row.lat,
+    lng: row.lng,
+    reporterName: row.reporter_name,
+    confirms: row.confirms,
+    denies: row.denies,
+    image: row.image ?? undefined,
+    roadName: row.road_name ?? undefined,
+    source: row.source,
+    adminNote: row.admin_note ?? undefined,
+    createdAt: new Date(row.created_at).getTime(),
+    updatedAt: new Date(row.updated_at).getTime(),
+  };
+}
+
+async function pushIncident(inc: Incident): Promise<void> {
+  if (!supabase) return;
+  try {
+    await supabase.from('incidents').upsert(incidentToRow(inc), { onConflict: 'id' });
+  } catch {
+    /* backend optional; local data remains authoritative */
+  }
+}
+
+export async function pullIncidentsFromSupabase(): Promise<Incident[] | null> {
+  if (!supabase) return null;
+  try {
+    const { data, error } = await supabase.from('incidents').select('*').order('created_at', { ascending: false });
+    if (error || !data || data.length === 0) return null;
+    const list = data.map(rowToIncident);
+    persistIncidents(list);
+    return list;
+  } catch {
+    return null;
+  }
+}
+
 export interface NewIncident {
   category: IncidentCategory;
   description: string;
@@ -171,6 +236,7 @@ export function createIncident(input: NewIncident): Incident {
   };
   const list = getIncidents();
   persistIncidents([incident, ...list]);
+  void pushIncident(incident);
   return incident;
 }
 
@@ -184,6 +250,8 @@ export function voteIncident(id: string, direction: 'confirm' | 'deny'): Inciden
     return { ...inc, confirms, denies, status, updatedAt: Date.now() };
   });
   persistIncidents(list);
+  const updated = list.find((i) => i.id === id);
+  if (updated) void pushIncident(updated);
   return list;
 }
 
@@ -192,6 +260,8 @@ export function moderateIncident(id: string, status: IncidentStatus, adminNote?:
     inc.id === id ? { ...inc, status, adminNote, updatedAt: Date.now() } : inc,
   );
   persistIncidents(list);
+  const updated = list.find((i) => i.id === id);
+  if (updated) void pushIncident(updated);
   return list;
 }
 
