@@ -110,8 +110,8 @@ function make(
 
 export function seedAssistant(): AssistantMessage {
   return make(
-    'Assalamu alaikum — I’m Cholo, your CHOLWAY guide. Ask me about routes, traffic, rickshaw restrictions, incidents or the weather. I only answer from CHOLWAY’s local map graph and prediction model.',
-    'আসসালামু আলাইকুম — আমি চলো, আপনার CHOLWAY সহায়ক। পথ, ট্রাফিক, রিকশা, দুর্ঘটনা বা আবহাওয়া সম্পর্কে জিজ্ঞেস করুন। আমি শুধু CHOLWAY-এর লোকাল ম্যাপ ও পূর্বাভাস মডেলের তথ্য ব্যবহার করি।',
+    'Assalamu alaikum — I’m TrafficMind, your TRAFFICMIND AI guide. Ask me about routes, traffic, rickshaw restrictions, incidents or the weather. I only answer from TRAFFICMIND AI’s local map graph and prediction model.',
+    'আসসালামু আলাইকুম — আমি চলো, আপনার TRAFFICMIND AI সহায়ক। পথ, ট্রাফিক, রিকশা, দুর্ঘটনা বা আবহাওয়া সম্পর্কে জিজ্ঞেস করুন। আমি শুধু TRAFFICMIND AI-এর লোকাল ম্যাপ ও পূর্বাভাস মডেলের তথ্য ব্যবহার করি।',
     undefined,
     'Assistant runs on-device and is grounded in app data only.',
   );
@@ -195,7 +195,7 @@ export function answerAssistant(rawQuery: string, ctx: AssistantContext): Assist
         .map((i) => INCIDENT_META[i.category].labelBn)
         .join(', ')}।`,
       [{ label: 'View incidents', kind: 'view', value: 'incidents' }],
-      'Status reflects community/admin verification inside CHOLWAY.',
+      'Status reflects community/admin verification inside TRAFFICMIND AI.',
     );
   }
 
@@ -216,7 +216,7 @@ export function answerAssistant(rawQuery: string, ctx: AssistantContext): Assist
             `I cannot build a ${profile === 'car' ? 'drivable' : 'rickshaw-accessible'} route from ${origin.name} to ${matched.name} in the current graph. ${profile !== 'car' ? 'Rickshaws are prohibited on highways and intercity roads; try a car route, or pick a closer destination.' : 'Try a destination inside a downloaded region.'}`,
             `${origin.name} থেকে ${matched.name}-এ ${profile === 'car' ? 'গাড়ির' : 'রিকশার'} পথ পাওয়া যায়নি। ${profile !== 'car' ? 'হাইওয়ে ও আন্তঃনগর সড়কে রিকশা নিষিদ্ধ।' : 'ডাউনলোড করা অঞ্চলের গন্তব্য বেছে নিন।'}`,
             undefined,
-            'Routing uses the local CHOLWAY graph; it is not a live turn-by-turn service.',
+            'Routing uses the local TRAFFICMIND AI graph; it is not a live turn-by-turn service.',
           );
         }
         return make(
@@ -231,8 +231,8 @@ export function answerAssistant(rawQuery: string, ctx: AssistantContext): Assist
       }
     }
     return make(
-      `${matched.name} is a ${matched.category} in ${REGION_MAP[matched.regionId].name}. ${matched.address ? `It sits at ${matched.address}.` : ''} I can only describe places inside CHOLWAY’s map data.`,
-      `${matched.name} ${REGION_MAP[matched.regionId].nameBn}-এর একটি ${matched.category}। ${matched.address ? `ঠিকানা: ${matched.address}।` : ''} CHOLWAY-এর ম্যাপ ডেটার ভেতরের জায়গাগুলোই আমি জানি।`,
+      `${matched.name} is a ${matched.category} in ${REGION_MAP[matched.regionId].name}. ${matched.address ? `It sits at ${matched.address}.` : ''} I can only describe places inside TRAFFICMIND AI’s map data.`,
+      `${matched.name} ${REGION_MAP[matched.regionId].nameBn}-এর একটি ${matched.category}। ${matched.address ? `ঠিকানা: ${matched.address}।` : ''} TRAFFICMIND AI-এর ম্যাপ ডেটার ভেতরের জায়গাগুলোই আমি জানি।`,
       [{ label: 'Set as destination', kind: 'destination', value: matched.id }],
     );
   }
@@ -263,8 +263,8 @@ export function answerAssistant(rawQuery: string, ctx: AssistantContext): Assist
   }
 
   return make(
-    `I could not find “${query}” in CHOLWAY’s data. I can help with places in ${REGION_MAP[ctx.regionId].name}, routes, traffic predictions, rickshaw access, incidents and weather — but I will not invent locations or live traffic.`,
-    `“${query}” CHOLWAY-এর ডেটায় পাওয়া যায়নি। আমি ${region.nameBn}-এর জায়গা, পথ, যানজট পূর্বাভাস, রিকশা, ঘটনা ও আবহাওয়া নিয়ে সাহায্য করতে পারি — তবে তথ্য বানাই না।`,
+    `I could not find “${query}” in TRAFFICMIND AI’s data. I can help with places in ${REGION_MAP[ctx.regionId].name}, routes, traffic predictions, rickshaw access, incidents and weather — but I will not invent locations or live traffic.`,
+    `“${query}” TRAFFICMIND AI-এর ডেটায় পাওয়া যায়নি। আমি ${region.nameBn}-এর জায়গা, পথ, যানজট পূর্বাভাস, রিকশা, ঘটনা ও আবহাওয়া নিয়ে সাহায্য করতে পারি — তবে তথ্য বানাই না।`,
     undefined,
     'Grounded answers only: local graph, simulated predictions, reported incidents and weather feed.',
   );

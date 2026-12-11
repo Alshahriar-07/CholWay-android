@@ -70,7 +70,7 @@ export default function AssistantPanel() {
             </div>
             <div>
               <div className="flex items-center gap-1.5 font-display text-[14px] font-semibold text-fg">
-                Cholo <Sparkles size={12} className="text-accent" />
+                TrafficMind <Sparkles size={12} className="text-accent" />
               </div>
               <div className="text-[10px] text-muted">Grounded navigation assistant · EN / বাংলা</div>
             </div>
@@ -96,13 +96,13 @@ export default function AssistantPanel() {
                 <div
                   className={`inline-block rounded-2xl px-3.5 py-2.5 text-left text-[12px] leading-relaxed ${
                     msg.role === 'user'
-                      ? 'bg-accent text-[#181310]'
+                      ? 'bg-accent text-[#101114]'
                       : 'border border-line bg-elevated text-fg'
                   }`}
                 >
                   <p>{msg.text}</p>
                   {msg.bn && msg.bn !== msg.text && (
-                    <p className={`mt-1.5 border-t pt-1.5 text-[11px] leading-relaxed ${msg.role === 'user' ? 'border-black/10 text-[#181310]/80' : 'border-line text-muted'}`}>
+                    <p className={`mt-1.5 border-t pt-1.5 text-[11px] leading-relaxed ${msg.role === 'user' ? 'border-black/10 text-[#101114]/80' : 'border-line text-muted'}`}>
                       {msg.bn}
                     </p>
                   )}
@@ -161,7 +161,7 @@ export default function AssistantPanel() {
             <button
               type="submit"
               disabled={!input.trim()}
-              className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-accent text-[#181310] transition disabled:opacity-40"
+              className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-accent text-[#101114] transition disabled:opacity-40"
               aria-label="Send message"
             >
               <ArrowUp size={14} />

@@ -71,7 +71,7 @@ export async function makeQrDataUrl(text: string): Promise<string> {
     margin: 1,
     width: 280,
     errorCorrectionLevel: 'M',
-    color: { dark: '#141519', light: '#ffffff' },
+    color: { dark: '#101114', light: '#ffffff' },
   });
 }
 

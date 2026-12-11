@@ -58,7 +58,18 @@ import {
 import { addFavorite, getFavorites, getSavedPlaces, removeFavorite, toggleSavedPlace } from '../lib/userData';
 import { haversine } from '../lib/geo';
 
-export type View = 'map' | 'navigate' | 'rickshaw' | 'activity' | 'analytics' | 'admin' | 'profile';
+export type View =
+  | 'map'
+  | 'traffic'
+  | 'navigate'
+  | 'rickshaw'
+  | 'activity'
+  | 'sharing'
+  | 'incidents'
+  | 'analytics'
+  | 'predictions'
+  | 'admin'
+  | 'profile';
 export type SheetState = 'peek' | 'half' | 'full';
 export type PickMode = 'none' | 'destination' | 'origin' | 'incident';
 
@@ -282,7 +293,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
     document.documentElement.classList.toggle('light', theme === 'light');
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#141519' : '#f2f0ea');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#101114' : '#f5f6f8');
   }, [theme]);
 
   const toggleTheme = useCallback(() => setTheme(theme === 'dark' ? 'light' : 'dark'), [theme, setTheme]);
@@ -326,7 +337,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       const res = await register(input);
       if (res.ok) {
         setUser(res.user);
-        pushToast('ok', 'Account created', 'Your CHOLWAY profile is ready.');
+        pushToast('ok', 'Account created', 'Your TRAFFICMIND AI profile is ready.');
         return { ok: true };
       }
       return { ok: false, error: res.error };
@@ -572,7 +583,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const setView = useCallback((next: View) => {
     setViewState(next);
-    setSheet(next === 'map' ? 'peek' : 'half');
+    setSheet(next === 'map' || next === 'traffic' ? 'peek' : 'half');
     if (next === 'rickshaw') {
       setProfileState((p) => (p === 'pedal_rickshaw' || p === 'ev_rickshaw' ? p : 'ev_rickshaw'));
       setRickshawType('ev');

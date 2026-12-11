@@ -8,7 +8,7 @@ import { MODEL_VERSION } from '../lib/traffic';
 
 export function PanelContent({ onOpenOffline, inSheet = false }: { onOpenOffline: () => void; inSheet?: boolean }) {
   const { view } = useApp();
-  if (view === 'map') return <OverviewPanel onOpenOffline={onOpenOffline} />;
+  if (view === 'map' || view === 'traffic') return <OverviewPanel onOpenOffline={onOpenOffline} />;
   if (view === 'rickshaw') return <RickshawPanel />;
   return (
     <div className={inSheet ? '' : 'space-y-3'}>
@@ -28,9 +28,10 @@ export function PanelContent({ onOpenOffline, inSheet = false }: { onOpenOffline
 
 export default function RightPanel({ onOpenOffline }: { onOpenOffline: () => void }) {
   const { view, sheet, setSheet, destination, region } = useApp();
-  const titles: Record<string, string> = { map: 'Traffic intelligence', navigate: 'Plan your route', rickshaw: 'Rickshaw navigation' };
+  const titles: Record<string, string> = { map: 'Traffic intelligence', traffic: 'Live traffic', navigate: 'Plan your route', rickshaw: 'Rickshaw navigation' };
   const subtitles: Record<string, string> = {
     map: `${region.name} · predictions & live reports`,
+    traffic: `${region.name} · congestion, speed & incidents`,
     navigate: destination ? `Heading to ${destination.name}` : 'Choose a destination',
     rickshaw: 'Restricted-road aware three-wheeler routing',
   };

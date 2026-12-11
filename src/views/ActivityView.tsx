@@ -25,7 +25,7 @@ import type { ShareSession } from '../lib/types';
 
 type Tab = 'reports' | 'saved' | 'routes' | 'sharing';
 
-export default function ActivityView() {
+export default function ActivityView({ initialTab = 'reports' }: { initialTab?: Tab }) {
   const {
     incidents,
     vote,
@@ -42,9 +42,13 @@ export default function ActivityView() {
     pushToast,
     regionId,
   } = useApp();
-  const [tab, setTab] = useState<Tab>('reports');
+  const [tab, setTab] = useState<Tab>(initialTab);
   const [filter, setFilter] = useState<'active' | 'mine' | 'closed'>('active');
   const [sessions, setSessions] = useState<ShareSession[]>([]);
+
+  useEffect(() => {
+    setTab(initialTab);
+  }, [initialTab]);
 
   useEffect(() => {
     if (tab === 'sharing') setSessions(getSessions());

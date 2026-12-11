@@ -1,15 +1,40 @@
-import { Bike, ChevronsLeft, ChevronsRight, Download, Gauge, LayoutDashboard, Map as MapIcon, MessageCircle, Navigation2, ShieldCheck, UserRound, Activity, MapPin, WifiOff } from 'lucide-react';
+import {
+  Bike,
+  Brain,
+  ChevronsLeft,
+  ChevronsRight,
+  Download,
+  Gauge,
+  HelpCircle,
+  Languages,
+  LayoutDashboard,
+  Map as MapIcon,
+  MessageCircle,
+  Moon,
+  Navigation2,
+  Settings,
+  Share2,
+  ShieldCheck,
+  Sun,
+  TrafficCone,
+  TriangleAlert,
+  UserRound,
+  WifiOff,
+} from 'lucide-react';
 import { useApp, type View } from '../state/AppProvider';
 import { Logo, Avatar, Badge } from './ui';
 import { REGIONS } from '../lib/regions';
 
-const NAV: { view: View; label: string; icon: typeof MapIcon; hint?: string }[] = [
-  { view: 'map', label: 'Live map', icon: MapIcon },
+const NAV: { view: View; label: string; icon: typeof MapIcon }[] = [
+  { view: 'map', label: 'Dashboard', icon: LayoutDashboard },
+  { view: 'traffic', label: 'Live Traffic', icon: TrafficCone },
   { view: 'navigate', label: 'Navigate', icon: Navigation2 },
-  { view: 'rickshaw', label: 'Rickshaw', icon: Bike },
-  { view: 'activity', label: 'Activity', icon: Activity },
+  { view: 'rickshaw', label: 'Rickshaw Mode', icon: Bike },
+  { view: 'sharing', label: 'Route Sharing', icon: Share2 },
+  { view: 'predictions', label: 'AI Predictions', icon: Brain },
+  { view: 'incidents', label: 'Incidents', icon: TriangleAlert },
   { view: 'analytics', label: 'Analytics', icon: Gauge },
-  { view: 'profile', label: 'Profile', icon: UserRound },
+  { view: 'profile', label: 'Settings', icon: Settings },
 ];
 
 export default function Sidebar({ onOpenOffline }: { onOpenOffline: () => void }) {
@@ -25,8 +50,19 @@ export default function Sidebar({ onOpenOffline }: { onOpenOffline: () => void }
     online,
     offlineRegions,
     theme,
+    toggleTheme,
+    updatePrefs,
+    pushToast,
   } = useApp();
   const collapsed = sidebarCollapsed;
+
+  const cycleLanguage = () => {
+    if (!user) {
+      pushToast('info', 'Sign in to save language', 'The assistant replies in English and বাংলা either way.');
+      return;
+    }
+    updatePrefs({ lang: user.prefs.lang === 'bn' ? 'en' : 'bn' });
+  };
 
   return (
     <aside
@@ -86,6 +122,16 @@ export default function Sidebar({ onOpenOffline }: { onOpenOffline: () => void }
               </button>
             );
           })}
+          <button
+            onClick={onOpenOffline}
+            title={collapsed ? 'Offline Maps' : undefined}
+            className={`flex w-full items-center gap-3 rounded-xl px-2.5 py-2.5 transition text-muted hover:bg-elevated hover:text-fg ${
+              collapsed ? 'justify-center px-0' : ''
+            }`}
+          >
+            <Download size={17} />
+            {!collapsed && <span className="text-[12.5px] font-semibold">Offline Maps</span>}
+          </button>
           {user?.role === 'admin' && (
             <button
               onClick={() => setView('admin')}
@@ -157,16 +203,43 @@ export default function Sidebar({ onOpenOffline }: { onOpenOffline: () => void }
           className={`flex w-full items-center gap-2.5 rounded-xl border border-accent/25 bg-accentSoft px-2.5 py-2.5 text-accent transition hover:bg-accent/20 ${
             collapsed ? 'justify-center px-0' : ''
           }`}
-          title="Ask Cholo — AI assistant"
+          title="AI Assistant — AI assistant"
         >
           <MessageCircle size={16} />
           {!collapsed && (
             <span className="text-left leading-tight">
-              <span className="block text-[11.5px] font-bold">Ask Cholo</span>
+              <span className="block text-[11.5px] font-bold">AI Assistant</span>
               <span className="block text-[9.5px] text-accent/75">Grounded AI assistant</span>
             </span>
           )}
         </button>
+
+        <div className={`flex items-center gap-1 ${collapsed ? 'flex-col' : 'justify-between'}`}>
+          <button
+            onClick={toggleTheme}
+            className="grid h-8 w-8 place-items-center rounded-lg border border-line text-muted transition hover:text-fg"
+            title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            aria-label="Toggle theme"
+          >
+            {theme === 'dark' ? <Sun size={14} /> : <Moon size={14} />}
+          </button>
+          <button
+            onClick={cycleLanguage}
+            className="grid h-8 w-8 place-items-center rounded-lg border border-line text-muted transition hover:text-fg"
+            title={`Language: ${user?.prefs.lang === 'bn' ? 'বাংলা' : 'English'}`}
+            aria-label="Change language"
+          >
+            <Languages size={14} />
+          </button>
+          <button
+            onClick={() => setAssistantOpen(true)}
+            className="grid h-8 w-8 place-items-center rounded-lg border border-line text-muted transition hover:text-fg"
+            title="Help & support"
+            aria-label="Open help"
+          >
+            <HelpCircle size={14} />
+          </button>
+        </div>
 
         <button
           onClick={() => setView('profile')}

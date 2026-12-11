@@ -321,10 +321,10 @@ const MODE_LABEL: Record<RouteMode, string> = {
 };
 
 const MODE_COLOR: Record<RouteMode, string> = {
-  fastest: '#FF6B2C',
+  fastest: '#FF7A1A',
   shortest: '#5AA9FF',
   balanced: '#B48CFF',
-  traffic: '#35C48B',
+  traffic: '#22C55E',
   weather: '#48C6DE',
 };
 

@@ -79,7 +79,7 @@ function QrBlock({ qr, url }: { qr: string | null; url: string }) {
                 return;
               }
               try {
-                await navigator.share({ title: 'CHOLWAY route', url });
+                await navigator.share({ title: 'TRAFFICMIND AI route', url });
               } catch {
                 /* user dismissed */
               }
@@ -112,7 +112,7 @@ export default function ShareDialogs() {
 
   const [consent, setConsent] = useState(false);
   const [expiry, setExpiry] = useState(30);
-  const [sharerName, setSharerName] = useState(user?.name ?? 'CHOLWAY user');
+  const [sharerName, setSharerName] = useState(user?.name ?? 'TRAFFICMIND AI user');
 
   const routePayload = useMemo(() => {
     if (!selectedRoute?.available || !destination) return null;
@@ -140,7 +140,7 @@ export default function ShareDialogs() {
       pushToast('warn', 'Consent required', 'Live location is never shared without your explicit consent.');
       return;
     }
-    startLiveShare(expiry, sharerName.trim() || 'CHOLWAY user');
+    startLiveShare(expiry, sharerName.trim() || 'TRAFFICMIND AI user');
   };
 
   const state = liveSession ? sessionState(liveSession) : null;

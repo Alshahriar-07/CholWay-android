@@ -10,7 +10,7 @@ import type {
 import { hashString, rng, clamp, seededUnit } from './geo';
 
 /**
- * CHOLWAY traffic engine — MODEL v1.4 (simulated).
+ * TRAFFICMIND AI traffic engine — MODEL v1.4 (simulated).
  *
  * This is a transparent, deterministic simulation model: a time-of-day
  * demand curve, road-class capacity and region multipliers, plus seeded
@@ -19,7 +19,7 @@ import { hashString, rng, clamp, seededUnit } from './geo';
  */
 
 export const MODEL_VERSION = 'v1.4-sim';
-export const MODEL_SOURCE = 'CHOLWAY traffic engine · simulated demand model';
+export const MODEL_SOURCE = 'TRAFFICMIND AI traffic engine · simulated demand model';
 
 const CLASS_FACTOR: Record<RoadEdge['cls'], number> = {
   expressway: 0.72,
@@ -39,10 +39,10 @@ const REGION_FACTOR: Record<RegionId, number> = {
 };
 
 export const LEVEL_COLOR: Record<EdgePrediction['level'], string> = {
-  low: '#35C48B',
-  moderate: '#F2B63A',
-  heavy: '#F0713C',
-  severe: '#D93A3A',
+  low: '#22C55E',
+  moderate: '#F59E0B',
+  heavy: '#FF9A3D',
+  severe: '#EF4444',
 };
 
 export function levelFor(congestion: number): EdgePrediction['level'] {

@@ -1,40 +1,40 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --bg: #0f1013;
-  --surface: #16181d;
-  --elevated: #1d2027;
-  --line: #2a2e37;
-  --fg: #f4f3ef;
-  --muted: #9aa0ac;
-  --accent: #ff6b2c;
-  --accent-2: #ffb257;
-  --accent-soft: rgba(255, 107, 44, 0.14);
-  --ok: #35c48b;
-  --warn: #f2b63a;
-  --danger: #e4574f;
-  --info: #5aa9ff;
+  --bg: #101114;
+  --surface: #17191e;
+  --elevated: #202329;
+  --line: #30343c;
+  --fg: #f5f5f5;
+  --muted: #969ba5;
+  --accent: #ff7a1a;
+  --accent-2: #ff9a3d;
+  --accent-soft: rgba(255, 122, 26, 0.15);
+  --ok: #22c55e;
+  --warn: #f59e0b;
+  --danger: #ef4444;
+  --info: #3b82f6;
   color-scheme: dark;
 }
 
 html.light {
-  --bg: #f2f0ea;
-  --surface: #fbfaf7;
+  --bg: #f5f6f8;
+  --surface: #ffffff;
   --elevated: #ffffff;
-  --line: #e3dfd6;
-  --fg: #1a1b1f;
-  --muted: #6d7078;
-  --accent: #ef5a16;
-  --accent-2: #d97b1f;
-  --accent-soft: rgba(239, 90, 22, 0.11);
-  --ok: #11895f;
-  --warn: #a86f00;
-  --danger: #c0362e;
-  --info: #1f6fd0;
+  --line: #e2e5ea;
+  --fg: #181818;
+  --muted: #6b7280;
+  --accent: #ea6a0f;
+  --accent-2: #e07a1a;
+  --accent-soft: rgba(255, 122, 26, 0.12);
+  --ok: #16a34a;
+  --warn: #d97706;
+  --danger: #dc2626;
+  --info: #2563eb;
   color-scheme: light;
 }
 
@@ -52,14 +52,14 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--fg);
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   overscroll-behavior: none;
 }
 
 ::selection {
   background: var(--accent);
-  color: #141519;
+  color: #101114;
 }
 
 :focus-visible {
@@ -68,7 +68,7 @@ body {
 }
 
 .font-display {
-  font-family: 'Space Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-family: 'Inter', system-ui, sans-serif;
   letter-spacing: -0.02em;
 }
 
@@ -142,7 +142,7 @@ body {
   border-radius: 14px !important;
   box-shadow: 0 18px 50px -18px rgb(0 0 0 / 0.55) !important;
   padding: 12px 14px !important;
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important;
+  font-family: 'Inter', system-ui, sans-serif !important;
   font-size: 12px !important;
   line-height: 1.5 !important;
 }
@@ -207,9 +207,9 @@ input[type='range'].cholway-range::-moz-range-thumb {
   height: 42px;
   border-radius: 50%;
   background: var(--accent);
-  color: #141519;
+  color: #101114;
   border: 3px solid #fff;
-  box-shadow: 0 0 0 8px rgba(255, 107, 44, 0.22), 0 10px 24px rgb(0 0 0 / 0.4);
+  box-shadow: 0 0 0 8px rgba(255, 122, 26, 0.22), 0 10px 24px rgb(0 0 0 / 0.4);
 }
 
 /* MapLibre fade for distances */

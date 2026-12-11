@@ -53,7 +53,7 @@ export default function TopBar() {
           <button
             onClick={() => setAssistantOpen(true)}
             className="glass grid h-9 w-9 place-items-center rounded-full text-accent transition hover:brightness-110"
-            title="Ask Cholo"
+            title="AI Assistant"
             aria-label="Open AI assistant"
           >
             <MessageCircle size={15} />

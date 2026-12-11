@@ -256,7 +256,7 @@ export default function RouteWorkbench({ rickshaw = false }: { rickshaw?: boolea
                 title={rickshaw ? 'No rickshaw-accessible route' : 'No drivable route found'}
                 detail={
                   rickshaw
-                    ? 'Rickshaws are prohibited on highways and intercity roads. Pick a destination within this region — CHOLWAY will never route a rickshaw where access is not established.'
+                    ? 'Rickshaws are prohibited on highways and intercity roads. Pick a destination within this region — TRAFFICMIND AI will never route a rickshaw where access is not established.'
                     : 'This destination is outside the connected local graph. Try a place inside a downloaded region.'
                 }
                 action={

@@ -23,7 +23,8 @@ export default function App() {
   const [offlineOpen, setOfflineOpen] = useState(false);
   const openOffline = () => setOfflineOpen(true);
 
-  const mapView = view === 'map' || view === 'navigate' || view === 'rickshaw';
+  const mapView = view === 'map' || view === 'traffic' || view === 'navigate' || view === 'rickshaw';
+  const activityTab = view === 'sharing' ? 'sharing' : 'reports';
 
   return (
     <div className="flex h-full w-full overflow-hidden bg-bg text-fg">
@@ -41,8 +42,10 @@ export default function App() {
           </>
         ) : (
           <main className="scroll-thin flex-1 overflow-y-auto pb-[74px] md:pb-0">
-            {view === 'activity' && <ActivityView />}
-            {view === 'analytics' && <AnalyticsView />}
+            {(view === 'activity' || view === 'sharing' || view === 'incidents') && (
+              <ActivityView initialTab={activityTab} />
+            )}
+            {(view === 'analytics' || view === 'predictions') && <AnalyticsView />}
             {view === 'admin' && <AdminView />}
             {view === 'profile' && <ProfileView />}
           </main>

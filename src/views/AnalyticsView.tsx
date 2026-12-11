@@ -54,7 +54,7 @@ export default function AnalyticsView() {
   const incidentBars = Object.entries(inc.byCategory).map(([cat, count]) => ({
     label: INCIDENT_META[cat as keyof typeof INCIDENT_META]?.label ?? cat,
     value: count,
-    color: INCIDENT_META[cat as keyof typeof INCIDENT_META]?.color ?? '#FF6B2C',
+    color: INCIDENT_META[cat as keyof typeof INCIDENT_META]?.color ?? '#FF7A1A',
   }));
 
   return (
@@ -65,7 +65,7 @@ export default function AnalyticsView() {
           <h1 className="mt-1 font-display text-[26px] font-semibold text-fg">Analytics & simulation</h1>
           <p className="mt-1 max-w-xl text-[12px] leading-relaxed text-muted">
             Regional congestion trends, corridor bottlenecks and an experimental signal timing sandbox.
-            All figures come from CHOLWAY’s simulated prediction model, not live sensors.
+            All figures come from TRAFFICMIND AI’s simulated prediction model, not live sensors.
           </p>
         </div>
         <div className="flex flex-col items-end gap-2">
@@ -162,7 +162,7 @@ export default function AnalyticsView() {
                   </span>
                 </div>
                 <div className="mt-1">
-                  <BarMeter value={r.congestion} color={r.congestion > 0.7 ? '#D93A3A' : r.congestion > 0.5 ? '#F0713C' : '#35C48B'} />
+                  <BarMeter value={r.congestion} color={r.congestion > 0.7 ? '#EF4444' : r.congestion > 0.5 ? '#FF9A3D' : '#22C55E'} />
                 </div>
               </button>
             ))}
@@ -227,7 +227,7 @@ export default function AnalyticsView() {
                   <span className="shrink-0 text-[10px] font-semibold text-muted">{b.edge.cls}</span>
                 </div>
                 <div className="mt-1.5 flex items-center gap-2">
-                  <BarMeter value={b.prediction.congestion} color={b.prediction.congestion > 0.76 ? '#D93A3A' : '#F0713C'} className="flex-1" />
+                  <BarMeter value={b.prediction.congestion} color={b.prediction.congestion > 0.76 ? '#EF4444' : '#FF9A3D'} className="flex-1" />
                   <span className="w-16 shrink-0 text-right text-[9.5px] text-muted">
                     {Math.round(b.prediction.congestion * 100)}% · {Math.round(b.prediction.confidence * 100)}%
                   </span>
@@ -262,7 +262,7 @@ export default function AnalyticsView() {
             verification statuses. Sample items are labelled “Sample”.
           </p>
           <p>
-            <span className="font-semibold text-fg">Graph:</span> CHOLWAY demo road graph for Dhaka, Savar,
+            <span className="font-semibold text-fg">Graph:</span> TRAFFICMIND AI demo road graph for Dhaka, Savar,
             Gazipur and Chattogram with per-vehicle access flags. {formatDistance(41200)} of modelled roads, {Object.keys(graph.edges).length} segments.
           </p>
         </div>
@@ -394,12 +394,12 @@ function SignalSimulator({ regionId }: { regionId: string }) {
                   <span>Baseline queue</span>
                   <span>{result.baselineQueue} veh</span>
                 </div>
-                <BarMeter value={Math.min(1, result.baselineQueue / Math.max(1, result.baselineQueue + result.optimisedQueue))} color="#F0713C" />
+                <BarMeter value={Math.min(1, result.baselineQueue / Math.max(1, result.baselineQueue + result.optimisedQueue))} color="#FF9A3D" />
                 <div className="mb-1 mt-2 flex justify-between text-[10px] text-muted">
                   <span>Optimised queue</span>
                   <span>{result.optimisedQueue} veh</span>
                 </div>
-                <BarMeter value={Math.min(1, result.optimisedQueue / Math.max(1, result.baselineQueue + result.optimisedQueue))} color="#35C48B" />
+                <BarMeter value={Math.min(1, result.optimisedQueue / Math.max(1, result.baselineQueue + result.optimisedQueue))} color="#22C55E" />
               </div>
               <div className="rounded-lg border border-accent/25 bg-accentSoft p-2.5 text-[10.5px] leading-relaxed text-accent">
                 {result.suggestion}

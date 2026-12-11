@@ -1,6 +1,6 @@
-/* CHOLWAY service worker — app-shell cache + light runtime tile cache. */
-const CACHE = 'cholway-v1';
-const TILE_CACHE = 'cholway-tiles-v1';
+/* TRAFFICMIND AI service worker — app-shell cache + light runtime tile cache. */
+const CACHE = 'trafficmind-v1';
+const TILE_CACHE = 'trafficmind-tiles-v1';
 const SHELL = ['/', '/index.html', '/favicon.svg'];
 const MAX_TILES = 240;
 

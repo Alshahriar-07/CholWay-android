@@ -143,7 +143,7 @@ export default function MapCanvas({ active }: { active: boolean }) {
           },
         },
         layers: [
-          { id: 'background', type: 'background', paint: { 'background-color': '#0e1013' } },
+          { id: 'background', type: 'background', paint: { 'background-color': '#101114' } },
           {
             id: 'osm',
             type: 'raster',
@@ -377,7 +377,7 @@ export default function MapCanvas({ active }: { active: boolean }) {
       map.setPaintProperty('osm', 'raster-saturation', -0.3);
       map.setPaintProperty('osm', 'raster-contrast', 0.04);
       map.setPaintProperty('osm', 'raster-brightness-min', 0.03);
-      map.setPaintProperty('background', 'background-color', '#0e1013');
+      map.setPaintProperty('background', 'background-color', '#101114');
     }
     if (map.getLayer('osm')) {
       map.setLayoutProperty('osm', 'visibility', online ? 'visible' : 'none');
@@ -462,7 +462,7 @@ export default function MapCanvas({ active }: { active: boolean }) {
       el.style.height = '24px';
       el.style.background = 'var(--accent)';
       el.style.borderColor = '#fff';
-      el.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#141519" stroke-width="3"><path d="M12 21s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12Z"/><circle cx="12" cy="9" r="2.4" fill="#141519"/></svg>';
+      el.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#101114" stroke-width="3"><path d="M12 21s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12Z"/><circle cx="12" cy="9" r="2.4" fill="#101114"/></svg>';
       destMarker.current = new maplibregl.Marker({ element: el, anchor: 'center' })
         .setLngLat([destination.lng, destination.lat])
         .addTo(map);
@@ -483,7 +483,7 @@ export default function MapCanvas({ active }: { active: boolean }) {
     if (!vehicleMarker.current) {
       const el = document.createElement('div');
       el.className = 'chol-vehicle';
-      el.innerHTML = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#141519" stroke-width="2.2"><path d="M5 16l1.4-5.2A2 2 0 0 1 8.3 9h7.4a2 2 0 0 1 1.9 1.8L19 16"/><path d="M4 16h16v3H4z"/><circle cx="7.5" cy="19" r="1.4"/><circle cx="16.5" cy="19" r="1.4"/></svg>';
+      el.innerHTML = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#101114" stroke-width="2.2"><path d="M5 16l1.4-5.2A2 2 0 0 1 8.3 9h7.4a2 2 0 0 1 1.9 1.8L19 16"/><path d="M4 16h16v3H4z"/><circle cx="7.5" cy="19" r="1.4"/><circle cx="16.5" cy="19" r="1.4"/></svg>';
       vehicleMarker.current = new maplibregl.Marker({ element: el, anchor: 'center' })
         .setLngLat([drive.position.lng, drive.position.lat])
         .addTo(map);
@@ -562,7 +562,7 @@ export default function MapCanvas({ active }: { active: boolean }) {
         onClick={() => setView('map')}
         className="absolute bottom-4 left-4 z-20 hidden rounded-lg px-2 py-1 text-[10px] font-medium text-muted/70 hover:text-fg md:block"
       >
-        CHOLWAY map · demo road graph
+        TRAFFICMIND AI map · demo road graph
       </button>
     </div>
   );

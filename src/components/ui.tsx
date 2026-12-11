@@ -8,19 +8,19 @@ export function Logo({ compact = false, size = 34 }: { compact?: boolean; size?:
   return (
     <div className="flex items-center gap-2.5 select-none">
       <div
-        className="relative grid place-items-center rounded-[11px] bg-[#141519] shadow-soft ring-1 ring-white/10 shrink-0"
+        className="relative grid place-items-center rounded-[11px] bg-[#101114] shadow-soft ring-1 ring-white/10 shrink-0"
         style={{ width: size, height: size }}
       >
         <svg viewBox="0 0 64 64" width={size * 0.82} height={size * 0.82} aria-hidden>
-          <path d="M18 46c0-16 10-26 26-26" stroke="#FF6B2C" strokeWidth="7" strokeLinecap="round" fill="none" />
+          <path d="M18 46c0-16 10-26 26-26" stroke="#FF7A1A" strokeWidth="7" strokeLinecap="round" fill="none" />
           <path d="M46 46c0-10-6-16-16-16" stroke="#F7F5F2" strokeWidth="7" strokeLinecap="round" fill="none" />
-          <circle cx="46" cy="20" r="4.5" fill="#FFB24D" />
+          <circle cx="46" cy="20" r="4.5" fill="#FF9A3D" />
         </svg>
       </div>
       {!compact && (
         <div className="leading-none">
-          <div className="font-display text-[17px] font-bold tracking-[0.14em] text-fg">CHOLWAY</div>
-          <div className="mt-1 text-[9.5px] uppercase tracking-[0.22em] text-muted">Move smarter · Move together</div>
+          <div className="font-display text-[17px] font-bold tracking-[0.14em] text-fg">TRAFFICMIND AI</div>
+          <div className="mt-1 text-[9.5px] uppercase tracking-[0.22em] text-muted">Predict traffic · Move smarter</div>
         </div>
       )}
     </div>
@@ -474,7 +474,7 @@ export function Button({
   title?: string;
 }) {
   const variants: Record<string, string> = {
-    primary: 'bg-accent text-[#181310] hover:brightness-105 shadow-[0_6px_20px_-8px_var(--accent)]',
+    primary: 'bg-accent text-[#101114] hover:brightness-105 shadow-[0_6px_20px_-8px_var(--accent)]',
     secondary: 'bg-elevated text-fg border border-line hover:border-muted/40',
     ghost: 'text-muted hover:text-fg hover:bg-elevated',
     soft: 'bg-accentSoft text-accent border border-accent/20 hover:bg-accent/20',

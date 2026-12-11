@@ -221,7 +221,7 @@ export default function OverviewPanel({ onOpenOffline }: { onOpenOffline: () => 
 function GaugeRing({ value }: { value: number }) {
   const r = 40;
   const c = 2 * Math.PI * r;
-  const color = value >= 0.78 ? SECTION_COLORS.danger : value >= 0.58 ? '#F0713C' : value >= 0.34 ? '#F2B63A' : '#35C48B';
+  const color = value >= 0.78 ? SECTION_COLORS.danger : value >= 0.58 ? '#FF9A3D' : value >= 0.34 ? '#F59E0B' : '#22C55E';
   return (
     <div className="relative h-[104px] w-[104px] shrink-0">
       <svg viewBox="0 0 100 100" className="h-full w-full -rotate-90">

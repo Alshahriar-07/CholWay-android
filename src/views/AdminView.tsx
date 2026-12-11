@@ -41,7 +41,7 @@ export default function AdminView() {
         <Button className="mt-4" onClick={() => setView('profile')}>
           Go to sign in
         </Button>
-        <p className="mt-3 text-[10px] text-muted">Demo admin: admin@cholway.app · admin1234</p>
+        <p className="mt-3 text-[10px] text-muted">Demo admin: admin@trafficmind.app · admin1234</p>
       </div>
     );
   }
@@ -286,7 +286,7 @@ export default function AdminView() {
               </div>
             </div>
             <p className="mt-2 text-[9.5px] leading-relaxed text-muted">
-              Traffic signals are never controlled by CHOLWAY. Signal timing analysis in Analytics is a
+              Traffic signals are never controlled by TRAFFICMIND AI. Signal timing analysis in Analytics is a
               hypothetical simulation and remains disconnected from infrastructure.
             </p>
           </div>

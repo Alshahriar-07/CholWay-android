@@ -69,7 +69,7 @@ export default function ProfileView() {
           <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-accentSoft text-accent">
             <UserRound size={24} />
           </div>
-          <h1 className="mt-3 font-display text-[24px] font-semibold text-fg">Welcome to CHOLWAY</h1>
+          <h1 className="mt-3 font-display text-[24px] font-semibold text-fg">Welcome to TRAFFICMIND AI</h1>
           <p className="mt-1 text-[12px] leading-relaxed text-muted">
             Sign in to keep preferences, saved places and favorite routes. The map stays fully usable as a guest.
           </p>
@@ -161,9 +161,9 @@ export default function ProfileView() {
             </div>
             <div className="mt-2 space-y-1.5">
               {[
-                { label: 'Admin', email: 'admin@cholway.app', pass: 'admin1234' },
-                { label: 'Passenger', email: 'rider@cholway.app', pass: 'rider1234' },
-                { label: 'Rickshaw driver', email: 'driver@cholway.app', pass: 'driver1234' },
+                { label: 'Admin', email: 'admin@trafficmind.app', pass: 'admin1234' },
+                { label: 'Passenger', email: 'rider@trafficmind.app', pass: 'rider1234' },
+                { label: 'Rickshaw driver', email: 'driver@trafficmind.app', pass: 'driver1234' },
               ].map((account) => (
                 <button
                   key={account.email}
@@ -262,7 +262,7 @@ export default function ProfileView() {
           <div className="flex items-center justify-between gap-3 rounded-xl border border-line bg-elevated/50 px-3.5 py-3">
             <div>
               <div className="text-[12px] font-semibold text-fg">Assistant language</div>
-              <div className="text-[10px] text-muted">Cholo replies bilingually either way</div>
+              <div className="text-[10px] text-muted">TrafficMind replies bilingually either way</div>
             </div>
             <Segmented<'en' | 'bn'>
               size="sm"
@@ -340,15 +340,15 @@ export default function ProfileView() {
             </div>
             <p className="mt-1">
               This build stores accounts and preferences in this browser using PBKDF2-hashed passwords.
-              No data is sent to a CHOLWAY server. Live trip sharing is limited to this device without a backend.
+              No data is sent to a TRAFFICMIND AI server. Live trip sharing is limited to this device without a backend.
             </p>
             <DataNote>Sign out to return to guest mode; saved places remain available per user.</DataNote>
           </div>
           <button
             onClick={() => {
-              navigator.clipboard?.writeText('privacy@cholway.app').then(
-                () => pushToast('ok', 'Privacy contact copied', 'privacy@cholway.app'),
-                () => pushToast('info', 'Privacy contact', 'privacy@cholway.app'),
+              navigator.clipboard?.writeText('privacy@trafficmind.app').then(
+                () => pushToast('ok', 'Privacy contact copied', 'privacy@trafficmind.app'),
+                () => pushToast('info', 'Privacy contact', 'privacy@trafficmind.app'),
               );
             }}
             className="text-[10px] font-semibold text-muted underline-offset-2 hover:text-fg hover:underline"

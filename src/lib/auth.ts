@@ -66,9 +66,9 @@ export async function ensureSeedAccounts(): Promise<StoredAccount[]> {
     return existing;
   }
   const seedUsers: { name: string; email: string; role: Role; password: string; vehicle: VehicleProfile; phone?: string }[] = [
-    { name: 'CHOLWAY Admin', email: 'admin@cholway.app', role: 'admin', password: 'admin1234', vehicle: 'car' },
-    { name: 'Rafiq Hasan', email: 'rider@cholway.app', role: 'passenger', password: 'rider1234', vehicle: 'car', phone: '+880 1700 000000' },
-    { name: 'Sohel Rana', email: 'driver@cholway.app', role: 'driver', password: 'driver1234', vehicle: 'ev_rickshaw', phone: '+880 1800 000000' },
+    { name: 'TRAFFICMIND AI Admin', email: 'admin@trafficmind.app', role: 'admin', password: 'admin1234', vehicle: 'car' },
+    { name: 'Rafiq Hasan', email: 'rider@trafficmind.app', role: 'passenger', password: 'rider1234', vehicle: 'car', phone: '+880 1700 000000' },
+    { name: 'Sohel Rana', email: 'driver@trafficmind.app', role: 'driver', password: 'driver1234', vehicle: 'ev_rickshaw', phone: '+880 1800 000000' },
   ];
   const accounts: StoredAccount[] = [];
   for (const u of seedUsers) {

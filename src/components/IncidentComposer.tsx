@@ -238,7 +238,7 @@ export default function IncidentComposer() {
 
         <div className="flex items-start gap-2 rounded-xl border border-warn/25 bg-warn/5 px-3 py-2.5 text-[10px] leading-relaxed text-warn">
           <TriangleAlert size={12} className="mt-0.5 shrink-0" />
-          This build stores reports locally in your browser. Production CHOLWAY would sync them to a
+          This build stores reports locally in your browser. Production TRAFFICMIND AI would sync them to a
           moderated backend with rate limits and abuse checks.
         </div>
       </div>

@@ -7,19 +7,19 @@ export const INCIDENT_META: Record<
   IncidentCategory,
   { label: string; labelBn: string; color: string; icon: string }
 > = {
-  accident: { label: 'Accident', labelBn: 'দুর্ঘটনা', color: '#D93A3A', icon: 'accident' },
-  closure: { label: 'Road closure', labelBn: 'সড়ক বন্ধ', color: '#D93A3A', icon: 'closure' },
-  construction: { label: 'Construction', labelBn: 'নির্মাণকাজ', color: '#F2B63A', icon: 'construction' },
+  accident: { label: 'Accident', labelBn: 'দুর্ঘটনা', color: '#EF4444', icon: 'accident' },
+  closure: { label: 'Road closure', labelBn: 'সড়ক বন্ধ', color: '#EF4444', icon: 'closure' },
+  construction: { label: 'Construction', labelBn: 'নির্মাণকাজ', color: '#F59E0B', icon: 'construction' },
   flooding: { label: 'Flooding', labelBn: ' জলাবদ্ধতা', color: '#48C6DE', icon: 'flooding' },
   breakdown: { label: 'Breakdown', labelBn: 'গাড়ি নষ্ট', color: '#B48CFF', icon: 'breakdown' },
-  diversion: { label: 'Diversion', labelBn: 'ডাইভারশন', color: '#F2B63A', icon: 'diversion' },
-  hazard: { label: 'Road hazard', labelBn: 'সড়ক ঝুঁকি', color: '#F0713C', icon: 'hazard' },
+  diversion: { label: 'Diversion', labelBn: 'ডাইভারশন', color: '#F59E0B', icon: 'diversion' },
+  hazard: { label: 'Road hazard', labelBn: 'সড়ক ঝুঁকি', color: '#FF9A3D', icon: 'hazard' },
 };
 
 export const STATUS_META: Record<IncidentStatus, { label: string; color: string }> = {
   pending: { label: 'Pending', color: '#B7B9C2' },
   community: { label: 'Community confirmed', color: '#5AA9FF' },
-  verified: { label: 'Admin verified', color: '#35C48B' },
+  verified: { label: 'Admin verified', color: '#22C55E' },
   rejected: { label: 'Rejected', color: '#8A6A6A' },
   resolved: { label: 'Resolved', color: '#6B7280' },
 };
@@ -47,7 +47,7 @@ function seedIncidents(): Incident[] {
       regionId: 'dhaka',
       lat: 23.7549,
       lng: 90.3922,
-      reporterName: 'CHOLWAY Admin',
+      reporterName: 'TRAFFICMIND AI Admin',
       confirms: 11,
       denies: 1,
       source: 'sample',
@@ -86,7 +86,7 @@ function seedIncidents(): Incident[] {
       regionId: 'chattogram',
       lat: 22.3184,
       lng: 91.8018,
-      reporterName: 'CHOLWAY Admin',
+      reporterName: 'TRAFFICMIND AI Admin',
       confirms: 9,
       denies: 0,
       source: 'sample',

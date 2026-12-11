@@ -64,14 +64,14 @@ export default function DriverMode() {
   };
 
   return (
-    <div className="fixed inset-0 z-[78] flex flex-col bg-[#0c0d10] text-white">
+    <div className="fixed inset-0 z-[78] flex flex-col bg-[#101114] text-white">
       <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3.5 safe-bottom">
         <div className="flex items-center gap-2.5">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#FF6B2C] text-[#141519]">
+          <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#FF7A1A] text-[#101114]">
             <Bike size={17} />
           </span>
           <div>
-            <div className="font-display text-[14px] font-bold tracking-[0.12em]">CHOLWAY DRIVER</div>
+            <div className="font-display text-[14px] font-bold tracking-[0.12em]">TRAFFICMIND AI DRIVER</div>
             <div className="text-[10px] text-white/50">
               {rickshawType === 'pedal' ? 'Pedal rickshaw' : 'Electric rickshaw'} · passenger mode available
             </div>
@@ -100,14 +100,14 @@ export default function DriverMode() {
       <div className="scroll-thin flex-1 overflow-y-auto px-4 py-5">
         {!plan || !destination ? (
           <div className="grid h-full place-content-center gap-3 text-center">
-            <Navigation2 size={30} className="mx-auto text-[#FF6B2C]" />
+            <Navigation2 size={30} className="mx-auto text-[#FF7A1A]" />
             <div className="text-[18px] font-semibold">No route selected</div>
             <p className="mx-auto max-w-[280px] text-[12px] leading-relaxed text-white/50">
               Exit driver mode, choose a rickshaw-accessible destination, then reopen driver mode.
             </p>
             <button
               onClick={() => setDriverMode(false)}
-              className="mx-auto mt-2 rounded-xl bg-[#FF6B2C] px-5 py-3 text-[13px] font-bold text-[#141519]"
+              className="mx-auto mt-2 rounded-xl bg-[#FF7A1A] px-5 py-3 text-[13px] font-bold text-[#101114]"
             >
               Choose a route
             </button>
@@ -116,7 +116,7 @@ export default function DriverMode() {
           <div className="mx-auto max-w-2xl space-y-4">
             <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#FFB257]">Destination</span>
+                <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#FF9A3D]">Destination</span>
                 <span className="rounded-full border border-white/15 px-2 py-0.5 text-[9px] font-semibold text-white/60">
                   {PROFILE_LABEL[profile]}
                 </span>
@@ -128,7 +128,7 @@ export default function DriverMode() {
               </div>
             </div>
 
-            <div className="rounded-2xl bg-[#FF6B2C] p-5 text-[#17120e]">
+            <div className="rounded-2xl bg-[#FF7A1A] p-5 text-[#101114]">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <div className="text-[10px] font-bold uppercase tracking-[0.18em] opacity-70">
@@ -151,7 +151,7 @@ export default function DriverMode() {
               </div>
               <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-black/20">
                 <div
-                  className="h-full rounded-full bg-[#17120e] transition-all duration-700"
+                  className="h-full rounded-full bg-[#101114] transition-all duration-700"
                   style={{ width: `${Math.max(3, progress * 100)}%` }}
                 />
               </div>
@@ -186,7 +186,7 @@ export default function DriverMode() {
             </div>
 
             {plan.warnings.length > 0 && (
-              <div className="rounded-xl border border-[#FFB257]/25 bg-[#FFB257]/10 p-3 text-[10.5px] leading-relaxed text-[#FFD79B]">
+              <div className="rounded-xl border border-[#FF9A3D]/25 bg-[#FF9A3D]/10 p-3 text-[10.5px] leading-relaxed text-[#FFD79B]">
                 {plan.warnings[0]}
               </div>
             )}
@@ -211,7 +211,7 @@ export default function DriverMode() {
             ) : (
               <button
                 onClick={startDrive}
-                className="flex h-16 flex-1 items-center justify-center gap-2 rounded-2xl bg-[#FF6B2C] text-[16px] font-extrabold text-[#17120e] transition active:scale-[0.99]"
+                className="flex h-16 flex-1 items-center justify-center gap-2 rounded-2xl bg-[#FF7A1A] text-[16px] font-extrabold text-[#101114] transition active:scale-[0.99]"
               >
                 <Play size={20} /> {drive ? 'Resume demo drive' : 'Start navigation'}
               </button>
