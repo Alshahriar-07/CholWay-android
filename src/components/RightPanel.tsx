@@ -1,3 +1,4 @@
+import { useRef, type TouchEvent } from 'react';
 import OverviewPanel from './panels/OverviewPanel';
 import RouteWorkbench from './RouteWorkbench';
 import RickshawPanel from './panels/RickshawPanel';
@@ -28,6 +29,21 @@ export function PanelContent({ onOpenOffline, inSheet = false }: { onOpenOffline
 
 export default function RightPanel({ onOpenOffline }: { onOpenOffline: () => void }) {
   const { view, sheet, setSheet, destination, region } = useApp();
+  const touchStart = useRef<number | null>(null);
+
+  const handleTouchStart = (e: TouchEvent) => {
+    touchStart.current = e.touches[0]?.clientY ?? null;
+  };
+
+  const handleTouchEnd = (e: TouchEvent) => {
+    if (touchStart.current == null) return;
+    const delta = (e.changedTouches[0]?.clientY ?? touchStart.current) - touchStart.current;
+    touchStart.current = null;
+    if (Math.abs(delta) < 28) return;
+    if (delta < 0) setSheet(sheet === 'peek' ? 'half' : 'full');
+    else setSheet(sheet === 'full' ? 'half' : 'peek');
+  };
+
   const titles: Record<string, string> = { map: 'Traffic intelligence', traffic: 'Live traffic', navigate: 'Plan your route', rickshaw: 'Rickshaw navigation' };
   const subtitles: Record<string, string> = {
     map: `${region.name} · predictions & live reports`,
@@ -70,6 +86,8 @@ export default function RightPanel({ onOpenOffline }: { onOpenOffline: () => voi
       >
         <button
           onClick={() => setSheet(sheet === 'peek' ? 'half' : sheet === 'half' ? 'full' : 'half')}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
           className="flex shrink-0 flex-col items-center gap-1 pb-1 pt-2"
           aria-label="Expand panel"
         >

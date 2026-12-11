@@ -5,31 +5,12 @@ import { Modal, Button, Badge, BarMeter, DataNote } from './ui';
 import { REGIONS } from '../lib/regions';
 import { formatAgo } from '../lib/geo';
 
-export default function OfflineModal({ open, onClose }: { open: boolean; onClose: () => void }) {
+export function OfflineManager() {
   const { offlineRegions, downloading, downloadRegion, removeRegion, online, pushToast } = useApp();
   const [removing, setRemoving] = useState<string | null>(null);
 
-  const totalBytes = offlineRegions.reduce((s, r) => s + r.bytes, 0);
-
   return (
-    <Modal
-      open={open}
-      onClose={onClose}
-      wide
-      title="Offline maps & navigation"
-      subtitle="Store a region’s road graph and place index in IndexedDB. Routing, search and instructions keep working with no connection."
-      footer={
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <DataNote>
-            This build ships a demo-scale local graph. Base-map tiles are cached as you browse, not bulk-downloaded.
-          </DataNote>
-          <div className="flex items-center gap-2 text-[10px] text-muted">
-            <Database size={11} />
-            {offlineRegions.length} saved · {(totalBytes / 1024).toFixed(0)} KB
-          </div>
-        </div>
-      }
-    >
+    <div>
       <div className="mb-4 flex items-center justify-between rounded-xl border border-line bg-elevated/50 px-3 py-2.5">
         <span className="flex items-center gap-2 text-[11px] font-semibold text-fg">
           {online ? <Wifi size={13} className="text-ok" /> : <WifiOff size={13} className="text-warn" />}
@@ -137,6 +118,34 @@ export default function OfflineModal({ open, onClose }: { open: boolean; onClose
           Request persistent storage →
         </button>
       </div>
+    </div>
+  );
+}
+
+export default function OfflineModal({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const { offlineRegions } = useApp();
+  const totalBytes = offlineRegions.reduce((s, r) => s + r.bytes, 0);
+
+  return (
+    <Modal
+      open={open}
+      onClose={onClose}
+      wide
+      title="Offline maps & navigation"
+      subtitle="Store a region’s road graph and place index in IndexedDB. Routing, search and instructions keep working with no connection."
+      footer={
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <DataNote>
+            This build ships a demo-scale local graph. Base-map tiles are cached as you browse, not bulk-downloaded.
+          </DataNote>
+          <div className="flex items-center gap-2 text-[10px] text-muted">
+            <Database size={11} />
+            {offlineRegions.length} saved · {(totalBytes / 1024).toFixed(0)} KB
+          </div>
+        </div>
+      }
+    >
+      <OfflineManager />
     </Modal>
   );
 }

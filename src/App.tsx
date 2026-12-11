@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useApp } from './state/AppProvider';
 import Sidebar from './components/Sidebar';
 import TopBar from './components/TopBar';
@@ -17,11 +17,33 @@ import ActivityView from './views/ActivityView';
 import AnalyticsView from './views/AnalyticsView';
 import AdminView from './views/AdminView';
 import ProfileView from './views/ProfileView';
+import OfflineView from './views/OfflineView';
 
 export default function App() {
-  const { view } = useApp();
+  const { view, setAssistantOpen, assistantOpen, toggleTheme } = useApp();
   const [offlineOpen, setOfflineOpen] = useState(false);
   const openOffline = () => setOfflineOpen(true);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement | null;
+      const typing =
+        el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable);
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setAssistantOpen(true);
+        return;
+      }
+      if (e.key === 'Escape' && assistantOpen) {
+        setAssistantOpen(false);
+        return;
+      }
+      if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key.toLowerCase() === 't') toggleTheme();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [assistantOpen, setAssistantOpen, toggleTheme]);
 
   const mapView = view === 'map' || view === 'traffic' || view === 'navigate' || view === 'rickshaw';
   const activityTab = view === 'sharing' ? 'sharing' : 'reports';
@@ -48,6 +70,7 @@ export default function App() {
             {(view === 'analytics' || view === 'predictions') && <AnalyticsView />}
             {view === 'admin' && <AdminView />}
             {view === 'profile' && <ProfileView />}
+            {view === 'offline' && <OfflineView />}
           </main>
         )}
       </div>

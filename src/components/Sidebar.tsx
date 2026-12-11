@@ -123,7 +123,7 @@ export default function Sidebar({ onOpenOffline }: { onOpenOffline: () => void }
             );
           })}
           <button
-            onClick={onOpenOffline}
+            onClick={() => setView('offline')}
             title={collapsed ? 'Offline Maps' : undefined}
             className={`flex w-full items-center gap-3 rounded-xl px-2.5 py-2.5 transition text-muted hover:bg-elevated hover:text-fg ${
               collapsed ? 'justify-center px-0' : ''

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
+  ArrowUpDown,
   Bike,
   Bookmark,
   Car,
@@ -143,6 +144,19 @@ export default function RouteWorkbench({ rickshaw = false }: { rickshaw?: boolea
                 />
               </div>
             </div>
+            <button
+              onClick={() => {
+                if (!destination) return;
+                const nextOrigin = destination;
+                setOrigin(nextOrigin);
+                setDestination(origin);
+              }}
+              disabled={!destination}
+              className="grid h-6 w-6 shrink-0 place-items-center rounded-md border border-line text-muted transition hover:text-fg disabled:opacity-30"
+              title="Swap start and destination"
+            >
+              <ArrowUpDown size={11} />
+            </button>
             <button
               onClick={() => {
                 setPickMode('destination');

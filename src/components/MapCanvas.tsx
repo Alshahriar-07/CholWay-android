@@ -71,6 +71,8 @@ export default function MapCanvas({ active }: { active: boolean }) {
     incidents,
     incidentsOn,
     trafficOn,
+    routeVisible,
+    mapStyle,
     horizon,
     now,
     handleMapClick,
@@ -112,7 +114,11 @@ export default function MapCanvas({ active }: { active: boolean }) {
         properties: {
           color: LEVEL_COLOR[pred.level],
           cls: edge.cls,
+          name: edge.name,
           congestion: pred.congestion,
+          speed: pred.speedKmh,
+          confidence: pred.confidence,
+          level: pred.level,
         },
         geometry: {
           type: 'LineString',
@@ -170,6 +176,11 @@ export default function MapCanvas({ active }: { active: boolean }) {
     map.doubleClickZoom.disable();
 
     map.on('load', () => {
+      map.setLayoutProperty(
+        'osm',
+        'visibility',
+        online && mapStyle === 'standard' ? 'visible' : 'none',
+      );
       map.addSource('graph-base', { type: 'geojson', data: graphGeoJSON(graph) });
       map.addLayer({
         id: 'graph-casing',
@@ -323,6 +334,17 @@ export default function MapCanvas({ active }: { active: boolean }) {
           popup.addTo(map);
           return;
         }
+        if (pickModeRef.current === 'none') {
+          const roads = map.queryRenderedFeatures(e.point, { layers: ['traffic-line'] });
+          if (roads.length) {
+            const props = roads[0].properties ?? {};
+            const popup = new maplibregl.Popup({ closeButton: true, offset: 12, maxWidth: '250px' })
+              .setLngLat(e.lngLat)
+              .setDOMContent(roadPopup(props, () => clickRef.current(e.lngLat.lat, e.lngLat.lng)));
+            popup.addTo(map);
+            return;
+          }
+        }
         clickRef.current(e.lngLat.lat, e.lngLat.lng);
       });
 
@@ -380,9 +402,13 @@ export default function MapCanvas({ active }: { active: boolean }) {
       map.setPaintProperty('background', 'background-color', '#101114');
     }
     if (map.getLayer('osm')) {
-      map.setLayoutProperty('osm', 'visibility', online ? 'visible' : 'none');
+      map.setLayoutProperty(
+        'osm',
+        'visibility',
+        online && mapStyle === 'standard' ? 'visible' : 'none',
+      );
     }
-  }, [theme, online]);
+  }, [theme, online, mapStyle]);
 
   /* update traffic --------------------------------------------------- */
   useEffect(() => {
@@ -406,12 +432,12 @@ export default function MapCanvas({ active }: { active: boolean }) {
     const alts = routes.filter((r) => r.available && r.key !== selectedRoute?.key);
     (map.getSource('routes-alt') as maplibregl.GeoJSONSource | undefined)?.setData(buildAltsFC(alts));
     if (map.getLayer('route-line')) {
-      const visibility = selectedRoute?.available ? 'visible' : 'none';
+      const visibility = selectedRoute?.available && routeVisible ? 'visible' : 'none';
       for (const id of ['route-line', 'route-casing', 'route-highlight']) {
         map.setLayoutProperty(id, 'visibility', visibility);
       }
     }
-  }, [selectedRoute, routes]);
+  }, [selectedRoute, routes, routeVisible]);
 
   /* update incidents ------------------------------------------------- */
   useEffect(() => {
@@ -566,6 +592,53 @@ export default function MapCanvas({ active }: { active: boolean }) {
       </button>
     </div>
   );
+}
+
+function roadPopup(props: Record<string, unknown>, routeHere: () => void): HTMLElement {
+  const wrap = document.createElement('div');
+  const title = document.createElement('div');
+  title.textContent = String(props.name ?? 'Modelled road');
+  title.style.fontWeight = '700';
+  title.style.marginBottom = '4px';
+  title.style.color = 'var(--fg)';
+
+  const congestion = Math.round(Number(props.congestion ?? 0) * 100);
+  const speed = Math.round(Number(props.speed ?? 0));
+  const confidence = Math.round(Number(props.confidence ?? 0) * 100);
+  const level = String(props.level ?? 'low');
+  const levelColor: Record<string, string> = {
+    low: '#22C55E',
+    moderate: '#F59E0B',
+    heavy: '#FF9A3D',
+    severe: '#EF4444',
+  };
+
+  const meta = document.createElement('div');
+  meta.textContent = `${String(props.cls ?? 'road')} · ${congestion}% load · ${speed} km/h`;
+  meta.style.color = 'var(--muted)';
+
+  const status = document.createElement('div');
+  status.textContent = `${level} predicted · ${confidence}% confidence`;
+  status.style.marginTop = '3px';
+  status.style.fontSize = '10px';
+  status.style.color = levelColor[level] ?? 'var(--muted)';
+  status.style.textTransform = 'capitalize';
+
+  const btn = document.createElement('button');
+  btn.textContent = 'Route to here';
+  btn.style.marginTop = '8px';
+  btn.style.border = '1px solid rgba(255,122,26,0.4)';
+  btn.style.background = 'rgba(255,122,26,0.12)';
+  btn.style.color = 'var(--accent)';
+  btn.style.borderRadius = '8px';
+  btn.style.padding = '4px 8px';
+  btn.style.fontSize = '10px';
+  btn.style.fontWeight = '700';
+  btn.style.cursor = 'pointer';
+  btn.addEventListener('click', routeHere);
+
+  wrap.append(title, meta, status, btn);
+  return wrap;
 }
 
 function incidentPopup(props: Record<string, unknown>): HTMLElement {

@@ -69,7 +69,8 @@ export type View =
   | 'analytics'
   | 'predictions'
   | 'admin'
-  | 'profile';
+  | 'profile'
+  | 'offline';
 export type SheetState = 'peek' | 'half' | 'full';
 export type PickMode = 'none' | 'destination' | 'origin' | 'incident';
 
@@ -158,6 +159,10 @@ interface AppContextValue {
   setTrafficOn: (v: boolean) => void;
   incidentsOn: boolean;
   setIncidentsOn: (v: boolean) => void;
+  routeVisible: boolean;
+  setRouteVisible: (v: boolean) => void;
+  mapStyle: 'standard' | 'minimal';
+  setMapStyle: (v: 'standard' | 'minimal') => void;
 
   savedPlaces: SavedPlace[];
   toggleSavePlace: (place: Place) => void;
@@ -252,6 +257,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [downloading, setDownloading] = useState<Partial<Record<RegionId, number>>>({});
   const [trafficOn, setTrafficOn] = useState(true);
   const [incidentsOn, setIncidentsOn] = useState(true);
+  const [routeVisible, setRouteVisible] = useState(true);
+  const [mapStyle, setMapStyleState] = useState<'standard' | 'minimal'>(() => load<'standard' | 'minimal'>('mapStyle', 'standard'));
   const [savedPlaces, setSavedPlaces] = useState<SavedPlace[]>([]);
   const [favorites, setFavorites] = useState<FavoriteRoute[]>(() => getFavorites('guest'));
   const [toasts, setToasts] = useState<Toast[]>([]);
@@ -916,6 +923,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setTrafficOn,
     incidentsOn,
     setIncidentsOn,
+    routeVisible,
+    setRouteVisible,
+    mapStyle,
+    setMapStyle: (style) => {
+      setMapStyleState(style);
+      save('mapStyle', style);
+    },
     savedPlaces,
     toggleSavePlace,
     favorites,
