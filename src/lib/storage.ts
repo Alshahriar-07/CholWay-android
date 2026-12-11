@@ -1,4 +1,4 @@
-const PREFIX = 'cholway.v1.';
+const PREFIX = 'trafficmind.v1.';
 
 export function load<T>(key: string, fallback: T): T {
   try {

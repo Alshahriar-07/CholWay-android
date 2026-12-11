@@ -456,7 +456,7 @@ function Slider({
       </div>
       <input
         type="range"
-        className="cholway-range"
+        className="trafficmind-range"
         min={min}
         max={max}
         step={step}

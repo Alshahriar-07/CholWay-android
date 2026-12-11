@@ -7,7 +7,7 @@ import type { OfflineRegionRecord, Place, RegionId, RoadEdge, RoadNode } from '.
  * cached separately by the service worker.
  */
 
-const DB_NAME = 'cholway-offline';
+const DB_NAME = 'trafficmind-offline';
 const DB_VERSION = 1;
 const STORE = 'regions';
 
