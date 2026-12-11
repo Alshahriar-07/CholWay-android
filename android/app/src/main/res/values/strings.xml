@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">TRAFFICMIND AI</string>
+    <string name="title_activity_main">TRAFFICMIND AI</string>
+    <string name="package_name">app.trafficmind.ai</string>
+    <string name="custom_url_scheme">app.trafficmind.ai</string>
+</resources>

@@ -2,3 +2,12 @@ node_modules/
 dist/
 *.tsbuildinfo
 .DS_Store
+
+# Android toolchain (downloaded, not committed)
+.toolchain/
+android/local.properties
+android/app/build/
+android/build/
+
+# Built APKs (large binaries)
+dist-apk/
